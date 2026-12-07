@@ -1,0 +1,122 @@
+{
+  "version": "1.0.0",
+  "description": "Configuration for project migrations. Each migration defines source and target stacks, file mappings, and transformation rules.",
+  "migrations": [
+    {
+      "id": "nextjs-to-vue-ssr",
+      "name": "Next.js → Vue SSR",
+      "description": "Migrate Next.js 16 (App Router, React 19, MUI) project to Vue 3 + SSR (Composition API, Nuxt.js-style architecture)",
+      "status": "planned",
+      "source": {
+        "stack": "nextjs",
+        "version": "16.5.0",
+        "framework": "Next.js with App Router",
+        "uiLibrary": "MUI v6",
+        "stateManagement": "React Context + localStorage",
+        "testing": "React Testing Library + Vitest + Playwright",
+        "mockServer": "MSW",
+        "path": "./"
+      },
+      "target": {
+        "stack": "vue-ssr",
+        "version": "3.x",
+        "framework": "Vue 3 + Nuxt.js (or manual SSR setup)",
+        "uiLibrary": "Vuetify 3 (recommended) or PrimeVue",
+        "stateManagement": "Pinia",
+        "testing": "Vue Test Utils + Vitest + Playwright",
+        "mockServer": "MSW (compatible)",
+        "path": "../migrations/nextjs-to-vue-ssr/vue-ssr"
+      },
+      "output": {
+        "baseDir": "../migrations/nextjs-to-vue-ssr",
+        "structure": {
+          "vueProject": "vue-ssr/",
+          "agents": "agents/",
+          "tests": "tests/",
+          "docs": "docs/"
+        }
+      },
+      "steps": [
+        {
+          "id": "analyze",
+          "name": "Анализ исходного проекта",
+          "description": "Scan Next.js project structure, routes, components, dependencies, state management",
+          "order": 1,
+          "status": "pending"
+        },
+        {
+          "id": "routes",
+          "name": "Конвертация страниц и роутинга",
+          "description": "Map Next.js App Router → Vue Router/Nuxt pages, convert JSX → SFC, layouts, dynamic routes",
+          "order": 2,
+          "status": "pending"
+        },
+        {
+          "id": "components",
+          "name": "Конвертация компонентов",
+          "description": "React JSX → Vue SFC, hooks → composables, Context → Pinia, MUI → Vuetify",
+          "order": 3,
+          "status": "pending"
+        },
+        {
+          "id": "tests",
+          "name": "Миграция тестов",
+          "description": "React Testing Library → Vue Test Utils, adapt mocks and e2e tests",
+          "order": 4,
+          "status": "pending"
+        },
+        {
+          "id": "agents",
+          "name": "Миграция агентов",
+          "description": "Adapt .github/agents for Vue project structure, keep bash-based agents unchanged",
+          "order": 5,
+          "status": "pending"
+        },
+        {
+          "id": "config",
+          "name": "Миграция конфигурации",
+          "description": "next.config.ts → nuxt.config.ts, update ESLint, Vitest, package.json dependencies",
+          "order": 6,
+          "status": "pending"
+        },
+        {
+          "id": "verify",
+          "name": "Финальная проверка",
+          "description": "Verify all pages work, tests pass, lint clean, build succeeds, docs updated",
+          "order": 7,
+          "status": "pending"
+        }
+      ],
+      "fileMappings": {
+        "pages": {
+          "src/app/page.tsx": "vue-ssr/pages/index.vue",
+          "src/app/register/page.tsx": "vue-ssr/pages/register.vue",
+          "src/app/login/page.tsx": "vue-ssr/pages/login.vue",
+          "src/app/pricing/page.tsx": "vue-ssr/pages/pricing.vue",
+          "src/app/payment/page.tsx": "vue-ssr/pages/payment.vue",
+          "src/app/dashboard/page.tsx": "vue-ssr/pages/dashboard.vue"
+        },
+        "components": {
+          "src/components/": "vue-ssr/components/"
+        },
+        "lib": {
+          "src/lib/": "vue-ssr/composables/"
+        },
+        "types": {
+          "src/types/": "vue-ssr/types/"
+        },
+        "mocks": {
+          "src/mocks/": "vue-ssr/mocks/"
+        },
+        "tests": {
+          "tests/unit/": "tests/unit/",
+          "tests/docs/": "tests/docs/",
+          "playwright.config.ts": "playwright.config.ts"
+        },
+        "agents": {
+          ".github/agents/": "agents/"
+        }
+      }
+    }
+  ]
+}

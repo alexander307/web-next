@@ -26,11 +26,15 @@ After each `/opsx-apply` iteration, invoke `.github/agents/bilingual-comments.ag
 
 ## Commit agent
 
-When ready to save the current opsx iteration, invoke `.github/agents/commit-agent.agent.md` to create a commit with an auto-generated message based on the changes. The agent does not push to remote.
+When ready to save the current opsx iteration, invoke `.github/agents/commit-agent.agent.md` to create commits with auto-generated messages based on the changes. The agent groups files by subsystem (config, types, docs, tests, UI, other) and creates separate commits for each group. The agent does not push to remote.
 
 ## Opsx change tracker
 
 At the end of each opsx iteration, before the final commit, invoke `.github/agents/opsx-change-tracker.agent.md` to detect changes made outside the opsx cycle and update `ABOUT.md` / `ABOUT_RU.md` accordingly. The agent does not modify application code or create commits.
+
+## Migration Agent
+
+When a project migration is requested, invoke `.github/agents/migration-agent.agent.md` to read `migrations/config.json`, execute migration steps sequentially, and output results to parallel directories (`../migrations/<migration-id>/`). The agent never modifies the source project — all outputs go to the configured output directory. Steps run in order: analyze → routes → components → tests → agents → config → verify.
 
 ## API Type Syncer
 
