@@ -31,6 +31,13 @@ Next.js application with App Router, TypeScript, MUI v6, and OpenSpec-based deve
 - API client — `src/lib/api-client.ts` provides typed functions for all API endpoints.
 - Unit testing — React Testing Library + jsdom for testing MUI components; configured via Vitest with `tests/unit/`.
 
+## Docker
+
+- Dockerfile — multi-stage build with `dev` and `production` targets based on `node:20-slim`. Dev target runs `npm run dev` with hot-reload via volume mounts. Production target runs `npm run start` with a pre-built Next.js binary.
+- Docker mock mode — set `DOCKER_MOCK=1` during `docker build --target production` to embed MSW handlers into the production bundle. Without the flag, the production image runs against the real API.
+- `.dockerignore` — excludes `node_modules`, `.git`, `.next`, `tests`, `.env.local`, and other non-essential files from the Docker context.
+- `docker-compose.yml` — defines a single `app` service building the `dev` target, exposing port 3000, with volume mounts for hot-reload. Run with `docker compose up --build`.
+
 ## Agents
 
 - `project-overview` — keeps this project overview synchronized with implemented routes and major application blocks.

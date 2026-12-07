@@ -5,6 +5,10 @@ import AppLayout from "../components/Layout";
 import { MockAuthProvider } from "../auth/mock-auth-context";
 import MockServiceWorker from "../mocks/MockServiceWorker";
 
+// Флаг включения MSW-моков в Docker-образе.
+// Flag to enable MSW mocks in the Docker image.
+const DOCKER_MOCK = process.env.DOCKER_MOCK === "1";
+
 // Метаданные документа: заголовок и описание.
 // Document metadata: title and description.
 export const metadata: Metadata = {
@@ -19,7 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body>
         <MuiThemeProvider>
-          <MockServiceWorker />
+          {DOCKER_MOCK ? <MockServiceWorker /> : null}
           <MockAuthProvider>
             <AppLayout>{children}</AppLayout>
           </MockAuthProvider>

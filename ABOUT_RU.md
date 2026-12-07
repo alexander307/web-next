@@ -31,6 +31,13 @@
 - API-клиент — `src/lib/api-client.ts` предоставляет типизированные функции для всех эндпоинтов API.
 - Модульное тестирование — React Testing Library + jsdom для тестирования компонентов MUI; настроено через Vitest в `tests/unit/`.
 
+## Docker
+
+- Dockerfile — multi-stage сборка с целями `dev` и `production` на базе `node:20-slim`. Цель `dev` запускает `npm run dev` с hot-reload через volume mounts. Цель `production` запускает `npm run start` с готовым бинарным билдом Next.js.
+- Режим моков в Docker — установите `DOCKER_MOCK=1` при `docker build --target production` для встраивания MSW обработчиков в production-бандл. Без флага production-образ работает с реальным API.
+- `.dockerignore` — исключает `node_modules`, `.git`, `.next`, `tests`, `.env.local` и другие неосновные файлы из Docker-контекста.
+- `docker-compose.yml` — определяет единственный сервис `app`, собирающий цель `dev`, открывающий порт 3000 с volume mounts для hot-reload. Запуск через `docker compose up --build`.
+
 ## Агенты
 
 - `project-overview` — поддерживает это описание в соответствии с реализованными маршрутами и основными блоками приложения.
