@@ -18,6 +18,7 @@ import {
 } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import { useMockAuth } from "../../auth/mock-auth-context";
+import { startBrowserMockWorker } from "../../mocks/startBrowserMockWorker";
 
 // Страница входа — форма с полем логин/email/телефон и паролем.
 // Login page — form with login/email/phone and password fields.
@@ -51,32 +52,35 @@ export default function LoginPage() {
       return;
     }
 
-      setLoading(true);
+    setLoading(true);
 
-      try {
-        // Имитация запроса к API.
-        // Simulate API request.
-        const response = await fetch("/auth/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ identifier: identifier.trim(), password }),
-        });
+    try {
+      await startBrowserMockWorker();
 
-        if (!response.ok) {
-          throw new Error("Неверный логин или пароль");
-        }
+      // Имитация запроса к API.
+      // Simulate API request.
+      const response = await fetch("/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier: identifier.trim(), password }),
+      });
 
-        const user = await response.json();
-        login(user);
-
-        // Успешный вход — переход в личный кабинет.
-        // Successful login — open the user profile.
-        router.push("/dashboard");
-      } catch {
+      if (!response.ok) {
         setError("Неверный логин или пароль");
-      } finally {
-        setLoading(false);
+        return;
       }
+
+      const user = await response.json();
+      login(user);
+
+      // Успешный вход — переход в личный кабинет.
+      // Successful login — open the user profile.
+      router.push("/dashboard");
+    } catch {
+      setError("Не удалось связаться с сервером. Попробуйте позже.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

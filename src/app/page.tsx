@@ -37,6 +37,10 @@ const technologies = [
   "ESLint",
 ];
 
+// Проекты для раздела серверной разработки.
+// Projects for the backend development section.
+const backendProjects = ["PHP Laravel", "PHP Symphony", "NodeJS", "Python", "Java"];
+
 export default function Home() {
   return (
     <Container maxWidth="lg">
@@ -61,7 +65,7 @@ export default function Home() {
                 HH.ru — резюме
               </Link>
               <Link href="/resume/resume.pdf" underline="always">
-                resume.pdf (статичная ссылка)
+               Скачать
               </Link>
             </Box>
           </CardContent>
@@ -116,9 +120,27 @@ export default function Home() {
           </CardContent>
         </Card>
 
+        {/* Раздел с проектами баз данных */}
+        {/* Database projects section */}
+        <Card sx={{ mb: 4 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom>
+              Базы данных
+            </Typography>
+            <Link
+              href="https://github.com/alexander307/db"
+              target="_blank"
+              rel="noopener noreferrer"
+              underline="hover"
+            >
+              База данных
+            </Link>
+          </CardContent>
+        </Card>
+
         {/* Аналогичные проекты */}
         {/* Similar projects */}
-        <Card>
+        <Card sx={{ mb: 4 }}>
           <CardContent>
             <Typography variant="h6" gutterBottom>
               Аналогичные проекты
@@ -145,6 +167,24 @@ export default function Home() {
                   Проект на Svelte (скоро)
                 </Link>
               </Grid>
+            </Grid>
+          </CardContent>
+        </Card>
+
+        {/* Раздел серверной разработки */}
+        {/* Backend development section */}
+        <Card>
+          <CardContent>
+            <Typography variant="h6" gutterBottom>
+              Backend
+            </Typography>
+            <Grid container spacing={2}>
+              {backendProjects.map((project) => (
+                <Grid key={project} size={{ xs: 12, sm: 6, md: 4 }}>
+                  <Typography variant="subtitle2">{project}</Typography>
+                  <Chip label="Скоро" color="default" variant="outlined" />
+                </Grid>
+              ))}
             </Grid>
           </CardContent>
         </Card>

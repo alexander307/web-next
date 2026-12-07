@@ -86,7 +86,11 @@ test("authenticated header falls back to login when the name is unavailable", as
   await page.getByRole("button", { name: "Войти" }).click();
 
   await expect(page).toHaveURL("/dashboard");
-  await expect(page.getByRole("link", { name: "nameless_user" })).toBeVisible();
+  const profileLink = page.getByRole("link", { name: "nameless_user" });
+  await expect(profileLink).toBeVisible();
+  await expect(profileLink).toHaveAttribute("href", "/dashboard");
+  await expect(profileLink.locator("svg")).toHaveAttribute("aria-hidden", "true");
+  await expect(page.getByRole("button", { name: "nameless_user" })).toHaveCount(0);
 });
 
 test("mock login rejects invalid credentials", async ({ page }) => {

@@ -19,11 +19,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en">
       <body>
         <MuiThemeProvider>
-          <MockServiceWorker>
-            <MockAuthProvider>
-              <AppLayout>{children}</AppLayout>
-            </MockAuthProvider>
-          </MockServiceWorker>
+          <MockServiceWorker />
+          <MockAuthProvider>
+            <AppLayout>{children}</AppLayout>
+          </MockAuthProvider>
         </MuiThemeProvider>
       </body>
     </html>

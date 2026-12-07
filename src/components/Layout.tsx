@@ -12,11 +12,13 @@ import {
   Typography,
   Tooltip,
   IconButton,
+  Link as MuiLink,
 } from "@mui/material";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   MenuBookOutlined,
+  PersonOutlineOutlined,
   Telegram,
 } from "@mui/icons-material";
 import { useMockAuth } from "../auth/mock-auth-context";
@@ -68,7 +70,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           Header — logo on the left, auth buttons on the right. */}
       <AppBar position="static" sx={{ background: "#fff" }}>
         <Container maxWidth="xl">
-          <Toolbar disableGutters sx={{ justifyContent: "space-between" }}>
+          <Toolbar
+            disableGutters
+            sx={{
+              justifyContent: "space-between",
+              flexWrap: { xs: "wrap", sm: "nowrap" },
+              rowGap: { xs: 1, sm: 0 },
+            }}
+          >
             {/* Логотип — кликабельный, ведёт на главную.
                 Logo — clickable, links to home. */}
             <Link
@@ -87,12 +96,34 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 Next.js App
               </Typography>
             </Link>
-            <Box sx={{ display: "flex", gap: 1 }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+              <MuiLink
+                component={Link}
+                href="/pricing"
+                underline="none"
+                color="primary"
+                sx={{ whiteSpace: "nowrap" }}
+              >
+                Тарифы
+              </MuiLink>
               {user ? (
                 <>
-                  <Button variant="outlined" color="primary" component={Link} href="/dashboard">
+                  <MuiLink
+                    component={Link}
+                    href="/dashboard"
+                    underline="none"
+                    color="primary"
+                    aria-label={displayName}
+                    sx={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 0.5,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    <PersonOutlineOutlined aria-hidden="true" />
                     {displayName}
-                  </Button>
+                  </MuiLink>
                   <Button variant="text" color="primary" onClick={handleLogout}>
                     Выйти
                   </Button>

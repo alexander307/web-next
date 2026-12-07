@@ -4,20 +4,27 @@ Next.js application with App Router, TypeScript, MUI v6, and OpenSpec-based deve
 
 ## Pages
 
-- `/` — developer portfolio/resume page with links to the resume, a table of mock users and passwords, a technology list, and placeholder links to other-framework projects.
+- `/` — developer portfolio/resume page with links to the resume, a table of mock users and passwords, a technology list, a database-project block, a similar-projects block for Angular, Vue, and Svelte, and a Backend block listing upcoming PHP Laravel, PHP Symphony, NodeJS, Python, and Java projects.
 - `/register` — registration form for login, email, first name, last name, and password. It validates required fields and lengths, submits `POST /auth/register`, rejects duplicate login/email values, creates a mock account, establishes the authenticated session, and redirects to `/dashboard` after success.
 - `/login` — login form accepting a login, email, or phone and password. It validates required fields and password length, submits `POST /auth/login`, displays an error for invalid credentials, and redirects to `/dashboard` after success.
+- `/pricing` — public page with three demo tariff cards. One shared CTA is placed below the cards: guests see «Войти для оплаты», while signed-in users see «Оплатить» after selecting a plan. Selection is held only in page memory.
+- `/payment` — protected mock-only payment page. Signed-in users see a loader for 4 seconds, then are redirected to `/dashboard`; guests are redirected to `/login`. No real charge is made and no subscription is saved.
 - `/dashboard` — protected account page that redirects unauthenticated users to `/login`. It displays the heading "здесь будет личный кабинет пользователя" and the authenticated mock user's profile fields.
 
 ## Main blocks
 
-- Root layout — provides document metadata, MUI ThemeProvider, the browser MSW setup, mock authentication context, and the shared `AppLayout`.
+- Root layout — provides document metadata, MUI ThemeProvider, non-blocking browser MSW startup, mock authentication context, and the shared `AppLayout`. Login and registration requests wait for MSW readiness before sending.
 - Global styles — minimal base styling; MUI CssBaseline covers most settings.
-- Common layout — shared `Layout` component with a logo, registration/login or authenticated profile/logout controls, and a footer with a contacts link and social icons.
-- Authenticated header — when signed in, the header links to `/dashboard` using the user's first, middle, and last names when both name fields are present, or the login as a fallback. Logout clears the session and navigates to `/login`.
+- Common layout — shared `Layout` component with a logo, a `/pricing` tariff link, registration/login or authenticated profile/logout controls, and a footer with a contacts link and social icons.
+- Database projects — a separate homepage card links «База данных» to https://github.com/alexander307/db.
+- Similar projects — the homepage card lists Angular, Vue, and Svelte project placeholders.
+- Backend projects — the homepage lists PHP Laravel, PHP Symphony, NodeJS, Python, and Java, each marked «Скоро» without a link.
+- Authenticated header — when signed in, a plain text link with a person icon leads to `/dashboard`; its accessible name is the user's full name when both name fields are present, or the login as a fallback. Logout clears the session and navigates to `/login`.
+- Pricing page — shows three demo tariff cards with placeholder pricing and feature lists. One shared CTA is below the cards: «Войти для оплаты» for guests, or «Оплатить» for an authenticated user after plan selection. Selection is kept in component state only, with no persistence.
+- Payment page — a protected mock flow with a loading indicator for 4 seconds followed by a redirect to `/dashboard`; it does not charge the user or create/save a subscription.
 - Mock authentication — `MockAuthProvider` restores a validated mock user from `localStorage` under `mock-auth-user`, supports login/logout, and exposes the session to the layout and dashboard.
 - Mock account persistence — registered accounts are stored in `localStorage` under `mock-accounts-v1`, while the active mock session is stored under `mock-auth-user`. Registration and login use the combined built-in and persisted account catalog.
-- Mock server — MSW intercepts `POST /auth/register`, `POST /auth/login`, and other local demo requests in the browser. Login matches a mock user's login, email, or phone and password.
+- Mock server — MSW intercepts `POST /auth/register`, `POST /auth/login`, and other local demo requests in the browser. Route rendering does not wait for worker startup; login and registration requests wait for its shared startup promise. Login matches a mock user's login, email, or phone and password.
 - UI library — MUI v6 provides ready-made components (Button, Card, Typography, TextField, etc.) with TypeScript support and built-in accessibility.
 - User mocks — `src/mocks/users.ts` contains 3 test users with profile data for login and dashboard rendering.
 - API types — `src/types/api.ts` generated from OpenAPI spec; includes UserCreate, UserUpdate, UserPatch, UserResponse, validation errors, and endpoint types.

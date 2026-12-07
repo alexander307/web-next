@@ -18,6 +18,7 @@ import {
 import type { UserCreate } from "../../types/api";
 import type { UserResponse } from "../../types/api";
 import { useMockAuth } from "../../auth/mock-auth-context";
+import { startBrowserMockWorker } from "../../mocks/startBrowserMockWorker";
 
 type RegistrationFields = Pick<
   UserCreate,
@@ -110,6 +111,8 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
+      await startBrowserMockWorker();
+
       const response = await fetch("/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
