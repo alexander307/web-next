@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add *)",
+      "Bash(openspec *)",
+      "Bash(ls *)",
+      "Bash(find *)",
+      "Bash(cat *)",
+      "Bash(file *)",
+      "Skill(openspec-propose)",
+      "Read(//Users/alex/.gigacode/agents/**)",
+      "Bash(source *)",
+      "Skill(openspec-apply-change)",
+      "Skill(openspec-archive-change)",
+      "Bash(mkdir *)",
+      "Bash(mv *)",
+      "Bash(docker build *)",
+      "Agent(general-purpose)"
+    ]
+  },
+  "$version": 4
+}
