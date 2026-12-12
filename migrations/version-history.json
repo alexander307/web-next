@@ -1,0 +1,25 @@
+{
+  "migrationId": "nextjs-to-vue-ssr",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-09",
+      "type": "initial",
+      "changes": [
+        "Конвертация 6 страниц (JSX → Vue SFC)",
+        "Конвертация 2 компонентов (MUI → Vuetify)",
+        "Конвертация 2 composables (React Context → Pinia)",
+        "Перенос 8 типов и MSW handlers",
+        "Миграция 12 тестов (RTL → Vue Test Utils)",
+        "Миграция 7 агентов GigaCode",
+        "Генерация 5 конфигурационных файлов",
+        "Исправление структуры: app.vue, layouts/, @/ алиасы"
+      ],
+      "filesMigrated": 39,
+      "status": "done",
+      "verificationStatus": "passed",
+      "sourceCommit": "",
+      "notes": "Первая миграция проекта. Автоматическая конвертация с последующими исправлениями структуры."
+    }
+  ]
+}
