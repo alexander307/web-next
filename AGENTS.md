@@ -24,6 +24,10 @@ After each `/opsx-propose`, `/opsx-apply`, or `/opsx-archive` iteration, invoke 
 
 After each `/opsx-apply` iteration, invoke `.github/agents/bilingual-comments.agent.md` to add or update bilingual (Russian/English) comments in changed source files. The agent must not modify application logic. Run `npm run lint` after the agent finishes.
 
+## Preflight change sweeper
+
+At the beginning of each opsx iteration, invoke `.github/agents/preflight-change-sweeper.agent.md` to detect and commit uncommitted changes made outside the opsx cycle. The agent classifies files, skips opspec artifacts and secrets, proposes commits for user approval, and updates `ABOUT.md` / `ABOUT_RU.md`. This prevents mixing different iterations in one commit.
+
 ## Commit agent
 
 When ready to save the current opsx iteration, invoke `.github/agents/commit-agent.agent.md` to create commits with auto-generated messages based on the changes. The agent groups files by subsystem (config, types, docs, tests, UI, other) and creates separate commits for each group. The agent does not push to remote.
