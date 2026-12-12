@@ -42,8 +42,8 @@ export const mockUsers: UserResponse[] = [
     last_login_at: "2024-11-28T18:20:00Z",
   },
   {
-    // Пользователь 3 — вход по телефону.
-    // User 3 — login by phone.
+    // Пользователь 3 — вход по телефону, роль admin.
+    // User 3 — login by phone, admin role.
     id: 3,
     login: "alexey_ivanov",
     email: "alexey@example.com",
@@ -55,6 +55,7 @@ export const mockUsers: UserResponse[] = [
     avatar_url: null,
     address: "Казань, ул. Баумана, д. 5",
     is_active: true,
+    role: "admin",
     created_at: "2024-03-05T08:30:00Z",
     updated_at: "2024-08-10T11:15:00Z",
     last_login_at: "2024-12-04T20:00:00Z",
