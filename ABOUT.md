@@ -26,7 +26,7 @@ Next.js application with App Router, TypeScript, MUI v6, and OpenSpec-based deve
 - Mock account persistence — registered accounts are stored in `localStorage` under `mock-accounts-v1`, while the active mock session is stored under `mock-auth-user`. Registration and login use the combined built-in and persisted account catalog.
 - Mock server — MSW intercepts `POST /auth/register`, `POST /auth/login`, and other local demo requests in the browser. Route rendering does not wait for worker startup; login and registration requests wait for its shared startup promise. Login matches a mock user's login, email, or phone and password.
 - UI library — MUI v6 provides ready-made components (Button, Card, Typography, TextField, etc.) with TypeScript support and built-in accessibility.
-- User mocks — `src/mocks/users.ts` contains 3 test users with profile data for login and dashboard rendering.
+- User mocks — `src/mocks/users.ts` contains 3 test users with profile data (including an admin role) for login and dashboard rendering.
 - API types — `src/types/api.ts` generated from OpenAPI spec; includes UserCreate, UserUpdate, UserPatch, UserResponse, validation errors, and endpoint types.
 - API client — `src/lib/api-client.ts` provides typed functions for all API endpoints.
 - Unit testing — React Testing Library + jsdom for testing MUI components; configured via Vitest with `tests/unit/`.
@@ -46,3 +46,5 @@ Next.js application with App Router, TypeScript, MUI v6, and OpenSpec-based deve
 - `commit-agent` — creates a commit with an auto-generated message for the current opsx iteration; does not push to remote.
 - `opsx-change-tracker` — detects changes made outside the opsx cycle and updates `ABOUT.md` / `ABOUT_RU.md` accordingly; does not modify application code or create commits.
 - `api-type-syncer` — checks API availability at `127.0.0.1:8000` and updates TypeScript types in `src/types/api.ts` from the live OpenAPI spec; stops on the first error and reports the root cause; does not modify application logic.
+- `preflight-change-sweeper` — runs at the start of each opsx iteration to detect and commit uncommitted changes made outside the opsx cycle, skips opspec artifacts and secrets, proposes commits for user approval, and updates `ABOUT.md` / `ABOUT_RU.md`.
+- `verification-agent` — verifies that implemented features match OpenSpec criteria before closing an iteration; does not modify application code.
