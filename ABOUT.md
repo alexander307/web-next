@@ -44,6 +44,7 @@ Next.js application with App Router, TypeScript, MUI v6, and OpenSpec-based deve
 - `test-author` — creates and updates tests based on implemented code and OpenSpec criteria without modifying application source code.
 - `bilingual-comments` — adds and updates bilingual (Russian/English) comments in changed source files after each OpenSpec iteration without modifying application logic.
 - `commit-agent` — creates a commit with an auto-generated message for the current opsx iteration; does not push to remote.
+- `migration-agent` — automates project migration between technology stacks with versioning and incremental change transfer; reads migrations/config.json, executes migration steps, and saves results to parallel output directories; does not modify the source project.
 - `opsx-change-tracker` — detects changes made outside the opsx cycle and updates `ABOUT.md` / `ABOUT_RU.md` accordingly; does not modify application code or create commits.
 - `api-type-syncer` — checks API availability at `127.0.0.1:8000` and updates TypeScript types in `src/types/api.ts` from the live OpenAPI spec; stops on the first error and reports the root cause; does not modify application logic.
 - `preflight-change-sweeper` — runs at the start of each opsx iteration to detect and commit uncommitted changes made outside the opsx cycle, skips opspec artifacts and secrets, proposes commits for user approval, and updates `ABOUT.md` / `ABOUT_RU.md`.
