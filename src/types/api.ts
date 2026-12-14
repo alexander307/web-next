@@ -710,6 +710,51 @@ export interface ApiEndpoints {
 }
 
 // ============================================================
+// Типы чата поддержки
+// Support chat types
+// ============================================================
+
+// Отправитель сообщения.
+// Message sender.
+export type ChatSender = "user" | "admin";
+
+// Сообщение чата.
+// Chat message.
+export interface ChatMessage {
+  // Идентификатор сообщения.
+  // Message ID.
+  id: number;
+
+  // Текст сообщения.
+  // Message text.
+  text: string;
+
+  // Отправитель: user или admin.
+  // Sender: user or admin.
+  sender: ChatSender;
+
+  // Метка времени.
+  // Timestamp.
+  timestamp: string;
+
+  // Прочитано ли сообщение.
+  // Whether the message is read.
+  isRead: boolean;
+}
+
+// Статус администратора.
+// Administrator status.
+export interface ChatAdminStatus {
+  // Онлайн ли администратор.
+  // Whether the administrator is online.
+  isAdminOnline: boolean;
+
+  // Время последнего действия администратора.
+  // Last time the administrator was active.
+  lastSeen: string;
+}
+
+// ============================================================
 // Утилитарные типы
 // Utility types
 // ============================================================
