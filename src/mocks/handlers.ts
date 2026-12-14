@@ -3,6 +3,7 @@
 import { http, HttpResponse } from "msw";
 import { createMockAccount, getAllMockAccounts } from "./account-store";
 import type { UserCreate } from "../types/api";
+import { mockChatMessages, mockAdminStatus } from "./chat";
 
 // Возвращает статус здоровья приложения.
 // Returns the application health status.
@@ -117,6 +118,46 @@ export const registerHandler = http.post("/auth/register", async ({ request }) =
   return HttpResponse.json(result.account.user, { status: 201 });
 });
 
+// Получает моковые сообщения чата.
+// Returns mock chat messages.
+export const getChatMessagesHandler = http.get("/api/chat/messages", () => {
+  return HttpResponse.json(mockChatMessages);
+});
+
+// Получает статус администратора.
+// Returns administrator status.
+export const getChatStatusHandler = http.get("/api/chat/status", () => {
+  return HttpResponse.json(mockAdminStatus);
+});
+
+// Отправляет новое сообщение в чат.
+// Sends a new chat message.
+export const sendChatMessageHandler = http.post("/api/chat/messages", async ({ request }) => {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return new HttpResponse(null, { status: 400 });
+  }
+  if (!body || typeof body !== "object") {
+    return new HttpResponse(null, { status: 400 });
+  }
+  const { text } = body as Record<string, unknown>;
+  if (typeof text !== "string" || !text.trim()) {
+    return HttpResponse.json({ error: "invalid_message" }, { status: 400 });
+  }
+  // Возвращает созданное сообщение с новым ID.
+  // Returns created message with new ID.
+  const newMessage = {
+    id: mockChatMessages.length + 1,
+    text: text.trim(),
+    sender: "user" as const,
+    timestamp: new Date().toISOString(),
+    isRead: false,
+  };
+  return HttpResponse.json(newMessage, { status: 201 });
+});
+
 // Экспортирует все обработчики единым массивом.
 // Exports all handlers as a single array.
 export const handlers = [
@@ -125,4 +166,7 @@ export const handlers = [
   createMockDataHandler,
   loginHandler,
   registerHandler,
+  getChatMessagesHandler,
+  getChatStatusHandler,
+  sendChatMessageHandler,
 ];
