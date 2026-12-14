@@ -16,25 +16,21 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## OpenSpec project overview
+## Git sweeper
 
-After each `/opsx-propose`, `/opsx-apply`, or `/opsx-archive` iteration, invoke `.github/agents/project-overview.agent.md` to check whether `ABOUT.md` and `ABOUT_RU.md` still match the implemented project. Update both together when needed; never describe proposed or unfinished work as implemented.
+At the beginning of each opsx iteration, invoke `.github/agents/git-sweeper.agent.md` (mode: `preflight`) to detect and commit uncommitted changes made outside the opsx cycle. At the end of each opsx iteration, invoke it again (mode: `commit`) to save the iteration. The agent classifies files, skips opspec artifacts and secrets, proposes commits for user approval, and calls `project-overview` after preflight commits.
 
 ## Bilingual code comments
 
 After each `/opsx-apply` iteration, invoke `.github/agents/bilingual-comments.agent.md` to add or update bilingual (Russian/English) comments in changed source files. The agent must not modify application logic. Run `npm run lint` after the agent finishes.
 
-## Preflight change sweeper
+## Test author
 
-At the beginning of each opsx iteration, invoke `.github/agents/preflight-change-sweeper.agent.md` to detect and commit uncommitted changes made outside the opsx cycle. The agent classifies files, skips opspec artifacts and secrets, proposes commits for user approval, and updates `ABOUT.md` / `ABOUT_RU.md`. This prevents mixing different iterations in one commit.
+After each `/opsx-apply` iteration, invoke `.github/agents/test-author.agent.md` to create or update tests based on implemented code and OpenSpec criteria. The agent does not modify application code. E2E tests require Chromium; unit tests allow empty sets.
 
-## Commit agent
+## Project overview
 
-When ready to save the current opsx iteration, invoke `.github/agents/commit-agent.agent.md` to create commits with auto-generated messages based on the changes. The agent groups files by subsystem (config, types, docs, tests, UI, other) and creates separate commits for each group. The agent does not push to remote.
-
-## Opsx change tracker
-
-At the end of each opsx iteration, before the final commit, invoke `.github/agents/opsx-change-tracker.agent.md` to detect changes made outside the opsx cycle and update `ABOUT.md` / `ABOUT_RU.md` accordingly. The agent does not modify application code or create commits.
+After each `/opsx-propose`, `/opsx-apply`, or `/opsx-archive` iteration, invoke `.github/agents/project-overview.agent.md` to check whether `ABOUT.md` and `ABOUT_RU.md` still match the implemented project. Update both together when needed; never describe proposed or unfinished work as implemented.
 
 ## Migration Agent
 

@@ -21,8 +21,11 @@ context: |
 operations:
   apply:
     guidance:
+      - Invoke .github/agents/git-sweeper.agent.md (mode: preflight) at the beginning of each opsx iteration to detect and commit uncommitted changes made outside the opsx cycle.
       - Invoke .github/agents/bilingual-comments.agent.md after implementation to add or update bilingual comments in changed source files; the agent must not modify application logic.
+      - Invoke .github/agents/test-author.agent.md after implementation to create or update tests based on implemented code and OpenSpec criteria; the agent does not modify application code.
       - Invoke .github/agents/project-overview.agent.md after implementation and before marking tasks complete; synchronize ABOUT.md and ABOUT_RU.md from the implemented code only.
+      - Invoke .github/agents/git-sweeper.agent.md (mode: commit) at the end of each opsx iteration to save the iteration.
   archive:
     guidance:
       - Recheck ABOUT.md and ABOUT_RU.md against the current code; update both only if the implemented project changed.
