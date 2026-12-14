@@ -71,8 +71,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setMessages((prev) => prev.map((msg) => ({ ...msg, isRead: true })));
   }, []);
 
-  // Отправляет сообщение через MSW.
-  // Sends message via MSW.
+  // Отправляет сообщение через MSW и получает ответ администратора.
+  // Sends message via MSW and receives an admin response.
   const sendMessage = useCallback(async (text: string) => {
     if (!text.trim()) return;
     try {
@@ -82,8 +82,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         body: JSON.stringify({ text }),
       });
       if (res.ok) {
-        const newMsg = (await res.json()) as ChatMessage;
-        setMessages((prev) => [...prev, newMsg]);
+        const newMsgs = (await res.json()) as ChatMessage[];
+        setMessages((prev) => [...prev, ...newMsgs]);
       }
     } catch {
       // Игнорируем ошибки — MSW может быть недоступен.

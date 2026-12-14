@@ -3,7 +3,7 @@
 import { http, HttpResponse } from "msw";
 import { createMockAccount, getAllMockAccounts } from "./account-store";
 import type { UserCreate } from "../types/api";
-import { mockChatMessages, mockAdminStatus } from "./chat";
+import { mockChatMessages, mockAdminStatus, getRandomAdminResponse } from "./chat";
 
 // Возвращает статус здоровья приложения.
 // Returns the application health status.
@@ -130,8 +130,8 @@ export const getChatStatusHandler = http.get("/api/chat/status", () => {
   return HttpResponse.json(mockAdminStatus);
 });
 
-// Отправляет новое сообщение в чат.
-// Sends a new chat message.
+// Отправляет новое сообщение в чат и возвращает ответ администратора.
+// Sends a new chat message and returns an admin response.
 export const sendChatMessageHandler = http.post("/api/chat/messages", async ({ request }) => {
   let body: unknown;
   try {
@@ -146,16 +146,27 @@ export const sendChatMessageHandler = http.post("/api/chat/messages", async ({ r
   if (typeof text !== "string" || !text.trim()) {
     return HttpResponse.json({ error: "invalid_message" }, { status: 400 });
   }
-  // Возвращает созданное сообщение с новым ID.
-  // Returns created message with new ID.
-  const newMessage = {
+  // Создаёт сообщение пользователя.
+  // Creates user message.
+  const userMessage = {
     id: mockChatMessages.length + 1,
     text: text.trim(),
     sender: "user" as const,
     timestamp: new Date().toISOString(),
     isRead: false,
   };
-  return HttpResponse.json(newMessage, { status: 201 });
+  // Создаёт ответ администратора.
+  // Creates administrator response.
+  const adminMessage = {
+    id: mockChatMessages.length + 2,
+    text: getRandomAdminResponse(),
+    sender: "admin" as const,
+    timestamp: new Date().toISOString(),
+    isRead: false,
+  };
+  // Возвращает оба сообщения.
+  // Returns both messages.
+  return HttpResponse.json([userMessage, adminMessage], { status: 201 });
 });
 
 // Экспортирует все обработчики единым массивом.
