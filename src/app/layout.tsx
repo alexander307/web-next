@@ -3,6 +3,8 @@ import "./globals.css";
 import MuiThemeProvider from "../components/MuiThemeProvider";
 import AppLayout from "../components/Layout";
 import { MockAuthProvider } from "../auth/mock-auth-context";
+import { ChatProvider } from "../lib/chat-context";
+import FloatingChatButton from "../components/FloatingChatButton";
 import MockServiceWorker from "../mocks/MockServiceWorker";
 
 // Флаг включения MSW-моков в Docker-образе.
@@ -25,7 +27,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MuiThemeProvider>
           {DOCKER_MOCK ? <MockServiceWorker /> : null}
           <MockAuthProvider>
-            <AppLayout>{children}</AppLayout>
+            <ChatProvider>
+              <AppLayout>{children}</AppLayout>
+              <FloatingChatButton />
+            </ChatProvider>
           </MockAuthProvider>
         </MuiThemeProvider>
       </body>
