@@ -20,7 +20,7 @@ vi.mock("next/navigation", () => ({
 describe("root layout", () => {
   it("renders route content while the browser mock service worker starts", () => {
     const markup = renderToStaticMarkup(
-      <RootLayout>
+      <RootLayout params={Promise.resolve({})}>
         <span>Route content</span>
       </RootLayout>
     );

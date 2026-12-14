@@ -9,13 +9,14 @@ Next.js application with App Router, TypeScript, MUI v6, and OpenSpec-based deve
 - `/login` — login form accepting a login, email, or phone and password. It validates required fields and password length, submits `POST /auth/login`, displays an error for invalid credentials, and redirects to `/dashboard` after success.
 - `/pricing` — public page with three demo tariff cards. One shared CTA is placed below the cards: guests see «Войти для оплаты», while signed-in users see «Оплатить» after selecting a plan. Selection is held only in page memory.
 - `/payment` — protected mock-only payment page. Signed-in users see a loader for 4 seconds, then are redirected to `/dashboard`; guests are redirected to `/login`. No real charge is made and no subscription is saved.
+- `/chat` — protected support chat page. Displays admin online/offline status, a scrollable message list with read indicators, and a message input with send button and Enter key support. Unauthenticated users are redirected to `/login`. All messages are marked as read on page entry.
 - `/dashboard` — protected account page that redirects unauthenticated users to `/login`. It displays the heading "здесь будет личный кабинет пользователя" and the authenticated mock user's profile fields.
 
 ## Main blocks
 
 - Root layout — provides document metadata, MUI ThemeProvider, non-blocking browser MSW startup, mock authentication context, and the shared `AppLayout`. Login and registration requests wait for MSW readiness before sending.
 - Global styles — minimal base styling; MUI CssBaseline covers most settings.
-- Common layout — shared `Layout` component with a logo, a `/pricing` tariff link, registration/login or authenticated profile/logout controls, and a footer with a contacts link and social icons.
+- Common layout — shared `Layout` component with a logo, a `/pricing` tariff link, a chat notification badge in the header, registration/login or authenticated profile/logout controls, and a footer with a contacts link and social icons (Telegram, VKontakte).
 - Database projects — a separate homepage card links «База данных» to https://github.com/alexander307/db.
 - Similar projects — the homepage card lists Angular, Vue, and Svelte project placeholders.
 - Backend projects — the homepage lists PHP Laravel, PHP Symphony, NodeJS, Python, and Java, each marked «Скоро» without a link.
@@ -24,9 +25,10 @@ Next.js application with App Router, TypeScript, MUI v6, and OpenSpec-based deve
 - Payment page — a protected mock flow with a loading indicator for 4 seconds followed by a redirect to `/dashboard`; it does not charge the user or create/save a subscription.
 - Mock authentication — `MockAuthProvider` restores a validated mock user from `localStorage` under `mock-auth-user`, supports login/logout, and exposes the session to the layout and dashboard.
 - Mock account persistence — registered accounts are stored in `localStorage` under `mock-accounts-v1`, while the active mock session is stored under `mock-auth-user`. Registration and login use the combined built-in and persisted account catalog.
-- Mock server — MSW intercepts `POST /auth/register`, `POST /auth/login`, and other local demo requests in the browser. Route rendering does not wait for worker startup; login and registration requests wait for its shared startup promise. Login matches a mock user's login, email, or phone and password.
+- Mock server — MSW intercepts `POST /auth/register`, `POST /auth/login`, `GET/POST /api/chat/messages`, `GET /api/chat/status`, and other local demo requests in the browser. Route rendering does not wait for worker startup; login and registration requests wait for its shared startup promise. Login matches a mock user's login, email, or phone and password.
 - UI library — MUI v6 provides ready-made components (Button, Card, Typography, TextField, etc.) with TypeScript support and built-in accessibility.
-- User mocks — `src/mocks/users.ts` contains 3 test users with profile data (including an admin role) for login and dashboard rendering.
+- User mocks — `src/mocks/users.ts` contains 3 test users with profile data (including an admin role) for login and dashboard rendering. All users share password `password123`.
+- Chat system — `src/lib/chat-context.tsx` provides `ChatProvider` with message list, admin status, send, and read-marking. `src/components/FloatingChatButton.tsx` renders a FAB in the bottom-right corner linking to `/chat`. `src/components/ChatNotificationBadge.tsx` shows unread message count in the header. `src/mocks/chat.ts` provides MSW handlers for chat endpoints.
 - API types — `src/types/api.ts` generated from OpenAPI spec; includes UserCreate, UserUpdate, UserPatch, UserResponse, validation errors, and endpoint types.
 - API client — `src/lib/api-client.ts` provides typed functions for all API endpoints.
 - Unit testing — React Testing Library + jsdom for testing MUI components; configured via Vitest with `tests/unit/`.
