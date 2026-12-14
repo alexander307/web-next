@@ -13,7 +13,17 @@ import { useChat } from "@/lib/chat-context";
 export default function ChatNotificationBadge() {
   // Получаем сообщения из контекста чата.
   // Get messages from chat context.
-  const { messages } = useChat();
+  const { messages, ready } = useChat();
+
+  // Не рендерим бейдж до загрузки данных — предотвращает SSR mismatch.
+  // Don't render badge until data is loaded — prevents SSR mismatch.
+  if (!ready) {
+    return (
+      <IconButton size="small" sx={{ color: "text.primary" }}>
+        <ChatOutlined sx={{ fontSize: 22 }} />
+      </IconButton>
+    );
+  }
 
   // Считаем непрочитанные сообщения.
   // Count unread messages.

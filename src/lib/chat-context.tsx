@@ -21,6 +21,9 @@ interface ChatContextValue {
   // Статус администратора.
   // Administrator status.
   adminStatus: ChatAdminStatus;
+  // Данные загружены (для SSR-гидрации).
+  // Data loaded flag (for SSR hydration).
+  ready: boolean;
   // Помечает все сообщения как прочитанные.
   // Marks all messages as read.
   markAsRead: () => void;
@@ -71,6 +74,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setMessages((prev) => prev.map((msg) => ({ ...msg, isRead: true })));
   }, []);
 
+  // Флаг готовности — данные загружены.
+  // Ready flag — data has been loaded.
+  const ready = loadedRef.current;
+
   // Отправляет сообщение через MSW и получает ответ администратора.
   // Sends message via MSW and receives an admin response.
   const sendMessage = useCallback(async (text: string) => {
@@ -102,8 +109,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   }, [loadMessages]);
 
   const value = useMemo(
-    () => ({ messages, adminStatus, markAsRead, sendMessage, loadMessages }),
-    [messages, adminStatus, markAsRead, sendMessage, loadMessages]
+    () => ({ messages, adminStatus, ready, markAsRead, sendMessage, loadMessages }),
+    [messages, adminStatus, ready, markAsRead, sendMessage, loadMessages]
   );
 
   return (
