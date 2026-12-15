@@ -1,7 +1,7 @@
 # ===========================
 # Stage: base (общая)
 # ===========================
-FROM node:20-slim AS base
+FROM node:24-slim AS base
 
 # ENV DOCKER_MOCK доступен на всех этапах
 # DOCKER_MOCK=1 — встроить MSW моки в production-бандл
