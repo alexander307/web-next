@@ -40,3 +40,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# IDE
+.idea/
+
+# AI agent plans
+.gigacode/plans/
+
+# OpenSpec active changes (untracked proposals)
+openspec/changes/dashboard-user-role-and-tariff/
+openspec/changes/hide-chat-unauthenticated-move-dashboard/

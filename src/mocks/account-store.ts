@@ -8,6 +8,7 @@ export const MOCK_ACCOUNTS_KEY = "mock-accounts-v1";
 export interface MockAccount {
   user: UserResponse;
   password: string;
+  tariff?: string;
 }
 
 type RegistrationResult =

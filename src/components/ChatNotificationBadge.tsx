@@ -4,15 +4,14 @@
 
 import { Badge, IconButton, Tooltip } from "@mui/material";
 import { ChatOutlined } from "@mui/icons-material";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useChat } from "@/lib/chat-context";
 
 
 // Бейдж уведомлений чата — отображает количество непрочитанных сообщений.
 // Chat notification badge — shows unread message count.
 export default function ChatNotificationBadge() {
-  // Получаем сообщения из контекста чата.
-  // Get messages from chat context.
+  const router = useRouter();
   const { messages, ready } = useChat();
 
   // Не рендерим бейдж до загрузки данных — предотвращает SSR mismatch.
@@ -32,8 +31,7 @@ export default function ChatNotificationBadge() {
   return (
     <Tooltip title={unreadCount > 0 ? `Новые сообщения (${unreadCount})` : "Чат с поддержкой"}>
       <IconButton
-        component={Link}
-        href="/chat"
+        onClick={() => router.push("/chat")}
         size="small"
         sx={{ color: "text.primary" }}
       >
