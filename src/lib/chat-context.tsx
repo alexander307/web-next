@@ -74,10 +74,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setMessages((prev) => prev.map((msg) => ({ ...msg, isRead: true })));
   }, []);
 
-  // Флаг готовности — данные загружены.
-  // Ready flag — data has been loaded.
-  const ready = loadedRef.current;
-
   // Отправляет сообщение через MSW и получает ответ администратора.
   // Sends message via MSW and receives an admin response.
   const sendMessage = useCallback(async (text: string) => {
@@ -107,6 +103,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       void loadMessages();
     }
   }, [loadMessages]);
+
+  // Флаг готовности — данные загружены.
+  // Ready flag — data has been loaded.
+  const ready = loadedRef.current;
 
   const value = useMemo(
     () => ({ messages, adminStatus, ready, markAsRead, sendMessage, loadMessages }),
