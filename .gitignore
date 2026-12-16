@@ -50,3 +50,6 @@ next-env.d.ts
 # OpenSpec active changes (untracked proposals)
 openspec/changes/dashboard-user-role-and-tariff/
 openspec/changes/hide-chat-unauthenticated-move-dashboard/
+
+# Migration outputs
+migrations/nextjs-to-vue-ssr/
