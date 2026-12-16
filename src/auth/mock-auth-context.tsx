@@ -6,7 +6,9 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -39,22 +41,33 @@ function findMockUser(value: unknown): UserResponse | null {
 // Провайдер mock-сессии восстанавливает и сохраняет пользователя.
 // The mock session provider restores and persists the current user.
 export function MockAuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<UserResponse | null>(() => {
-    if (typeof window === "undefined") return null;
+  // Всегда null при инициализации — предотвращает SSR mismatch.
+  // Always null on init — prevents SSR hydration mismatch.
+  const [user, setUser] = useState<UserResponse | null>(null);
+
+  // Восстанавливает сессию из localStorage после гидратации.
+  // Restores session from localStorage after hydration.
+  const restoredRef = useRef(false);
+  useEffect(() => {
+    if (restoredRef.current) return;
+    restoredRef.current = true;
     try {
       const saved = window.localStorage.getItem(MOCK_SESSION_KEY);
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
         const restoredUser = findMockUser(parsed);
-        if (restoredUser) return restoredUser;
+        if (restoredUser) {
+          setUser(restoredUser);
+          return;
+        }
       }
     } catch {
       window.localStorage.removeItem(MOCK_SESSION_KEY);
     }
     window.localStorage.removeItem(MOCK_SESSION_KEY);
-    return null;
-  });
-  const ready = true;
+  }, []);
+
+  const ready = restoredRef.current;
 
   // Сохраняет выбранного мокового пользователя в localStorage и обновляет сессию.
   // Persists the selected mock user and updates the session.

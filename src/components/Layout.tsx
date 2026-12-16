@@ -45,8 +45,49 @@ function VKIcon() {
 export default function AppLayout({ children }: { children: ReactNode }) {
   // Состояние mock-сессии управляет кнопками входа, профиля и выхода.
   // Mock session state controls sign-in, profile, and sign-out buttons.
-  const { user, logout } = useMockAuth();
+  const { user, logout, ready } = useMockAuth();
   const router = useRouter();
+
+  // Показываем заглушку до определения auth-состояния — предотвращает SSR mismatch.
+  // Show placeholder until auth state is determined — prevents SSR mismatch.
+  if (!ready) {
+    return (
+      <Box sx={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+        <AppBar position="static" sx={{ background: "#fff" }}>
+          <Container maxWidth="xl">
+            <Toolbar disableGutters>
+              <Link
+                href="/"
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  textDecoration: "none",
+                }}
+              >
+                <MenuBookOutlined sx={{ fontSize: 28, color: "#1976d2" }} />
+                <Typography variant="h6" sx={{ fontWeight: 600, color: "text.primary" }}>
+                  Next.js App
+                </Typography>
+              </Link>
+            </Toolbar>
+          </Container>
+        </AppBar>
+        <Box component="main" sx={{ flexGrow: 1 }}>
+          {children}
+        </Box>
+        <Box component="footer" sx={{ background: "#f5f5f5", padding: "24px 0" }}>
+          <Container maxWidth="xl">
+            <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <Link href="/contacts" style={{ color: "inherit", textDecoration: "none" }}>
+                Контакты
+              </Link>
+            </Box>
+          </Container>
+        </Box>
+      </Box>
+    );
+  }
 
   // Завершает mock-сессию и переводит пользователя на страницу входа.
   // Ends the mock session and redirects the user to the login page.
