@@ -19,13 +19,13 @@ import { useRouter } from "next/navigation";
 import { useMockAuth } from "../../auth/mock-auth-context";
 import { useChat } from "../../lib/chat-context";
 
-// Форматирует метку времени в локализованный формат.
-// Formats timestamp to localized string.
+// Форматирует метку времени в стабильный формат HH:MM.
+// Formats timestamp to stable HH:MM format (locale-independent).
 function formatTime(timestamp: string): string {
-  return new Date(timestamp).toLocaleTimeString("ru-RU", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  const d = new Date(timestamp);
+  const h = String(d.getHours()).padStart(2, "0");
+  const m = String(d.getMinutes()).padStart(2, "0");
+  return `${h}:${m}`;
 }
 
 export default function ChatPage() {
