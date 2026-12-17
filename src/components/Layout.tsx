@@ -210,7 +210,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             </Link>
             <Box sx={{ display: "flex", gap: 3 }}>
               <Tooltip title="Telegram">
-                <IconButton>
+                <IconButton component={Link} href="https://web.telegram.org/k/#@smithy_alex" target="_blank" rel="noopener noreferrer">
                   <Telegram sx={{ fontSize: 22, color: "#1976d2" }} />
                 </IconButton>
               </Tooltip>

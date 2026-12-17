@@ -71,3 +71,11 @@ export const mockPasswords: Record<number, string> = {
   2: "password123",
   3: "password123",
 };
+
+// Моковые тарифы для встроенных пользователей.
+// Mock tariffs for built-in users.
+export const mockTariffs: Record<number, string> = {
+  1: "Бесплатный",
+  2: "Стандарт",
+  3: "Премиум",
+};

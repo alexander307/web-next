@@ -1,5 +1,5 @@
 import type { UserCreate, UserResponse } from "../types/api";
-import { mockPasswords, mockUsers } from "./users";
+import { mockPasswords, mockTariffs, mockUsers } from "./users";
 
 // Хранилище зарегистрированных mock-аккаунтов отделено от ключа текущей сессии.
 // Registered mock accounts are stored separately from the current session key.
@@ -159,4 +159,10 @@ export function createMockAccount(
 
   saveRegisteredAccounts(storage, [...accounts, account]);
   return { success: true, account };
+}
+
+// Возвращает моковый тариф пользователя по ID.
+// Returns the mock tariff for a user by ID.
+export function getUserTariff(userId: number): string | undefined {
+  return mockTariffs[userId];
 }
