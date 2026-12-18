@@ -6,6 +6,7 @@ import { Fab, Tooltip } from "@mui/material";
 import { ChatOutlined } from "@mui/icons-material";
 import Link from "next/link";
 import { keyframes } from "@mui/material/styles";
+import { useMockAuth } from "@/auth/mock-auth-context";
 
 // Анимация появления кнопки снизу.
 // Slide-in animation from bottom.
@@ -23,6 +24,14 @@ const slideInUp = keyframes`
 // Плавающая кнопка чата — фиксированная в правом нижнем углу.
 // Floating chat button — fixed in the bottom-right corner.
 export default function FloatingChatButton() {
+  const { user } = useMockAuth();
+
+  // Скрываем кнопку для неавторизованных пользователей.
+  // Hide button for unauthenticated users.
+  if (!user) {
+    return null;
+  }
+
   return (
     <Tooltip title="Чат с поддержкой">
       <Fab

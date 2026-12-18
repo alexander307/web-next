@@ -6,6 +6,7 @@ import { Badge, IconButton, Tooltip } from "@mui/material";
 import { ChatOutlined } from "@mui/icons-material";
 import { useRouter } from "next/navigation";
 import { useChat } from "@/lib/chat-context";
+import { useMockAuth } from "@/auth/mock-auth-context";
 
 
 // Бейдж уведомлений чата — отображает количество непрочитанных сообщений.
@@ -13,6 +14,13 @@ import { useChat } from "@/lib/chat-context";
 export default function ChatNotificationBadge() {
   const router = useRouter();
   const { messages, ready } = useChat();
+  const { user } = useMockAuth();
+
+  // Скрываем бейдж для неавторизованных пользователей.
+  // Hide badge for unauthenticated users.
+  if (!user) {
+    return null;
+  }
 
   // Не рендерим бейдж до загрузки данных — предотвращает SSR mismatch.
   // Don't render badge until data is loaded — prevents SSR mismatch.
