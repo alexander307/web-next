@@ -19,6 +19,8 @@ import {
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useMockAuth } from "../../auth/mock-auth-context";
+import { getUserTariff } from "../../mocks/account-store";
+import DashboardChatButton from "../../components/DashboardChatButton";
 
 export default function DashboardPage() {
   const router = useRouter();
@@ -99,11 +101,23 @@ export default function DashboardPage() {
                     <TableCell>Статус</TableCell>
                     <TableCell>{currentUser.is_active ? "Активный" : "Неактивный"}</TableCell>
                   </TableRow>
+                  <TableRow>
+                    <TableCell>Роль</TableCell>
+                    <TableCell>{currentUser.role || "user"}</TableCell>
+                  </TableRow>
+                  <TableRow>
+                    <TableCell>Тариф</TableCell>
+                    <TableCell>{getUserTariff(currentUser.id) || "—"}</TableCell>
+                  </TableRow>
                 </TableBody>
               </Table>
             </TableContainer>
           </CardContent>
         </Card>
+
+        {/* Кнопка чата на дашборде — внизу страницы.
+            Chat button on dashboard — at the bottom of the page. */}
+        <DashboardChatButton />
       </Box>
     </Container>
   );

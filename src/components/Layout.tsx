@@ -22,7 +22,6 @@ import {
   Telegram,
 } from "@mui/icons-material";
 import { useMockAuth } from "../auth/mock-auth-context";
-import ChatNotificationBadge from "./ChatNotificationBadge";
 
 // Иконка ВКонтакте — кастомная SVG, так как в @mui/icons-material нет VK.
 // VKontakte icon — custom SVG, as VK is not in @mui/icons-material.
@@ -139,9 +138,6 @@ export default function AppLayout({ children }: { children: ReactNode }) {
               </Typography>
             </Link>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-              {/* Бейдж уведомлений чата — виден всем авторизованным пользователям.
-                  Chat notification badge — visible to all authenticated users. */}
-              <ChatNotificationBadge />
               <MuiLink
                 component={Link}
                 href="/pricing"
