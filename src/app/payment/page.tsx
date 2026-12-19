@@ -1,8 +1,8 @@
 "use client";
 
-import { Box, CircularProgress, Container, Suspense, Typography } from "@mui/material";
+import { Box, CircularProgress, Container, Typography } from "@mui/material";
+import { Suspense, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { useMockAuth } from "../../auth/mock-auth-context";
 import { isPlanValid } from "../../data/pricingPlans";
 
