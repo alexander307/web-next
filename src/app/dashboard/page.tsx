@@ -20,7 +20,6 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useMockAuth } from "../../auth/mock-auth-context";
 import { getPlanById } from "../../data/pricingPlans";
-import DashboardChatButton from "../../components/DashboardChatButton";
 
 // Получить отображаемое название тарифа.
 // Get the display name for a tariff.
@@ -127,10 +126,6 @@ export default function DashboardPage() {
             </TableContainer>
           </CardContent>
         </Card>
-
-        {/* Кнопка чата на дашборде — внизу страницы.
-            Chat button on dashboard — at the bottom of the page. */}
-        <DashboardChatButton />
       </Box>
     </Container>
   );
