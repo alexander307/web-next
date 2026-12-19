@@ -33,7 +33,9 @@
       "Bash(nvm *)",
       "Bash(curl *)",
       "Read(//Users/alex/Documents/Work/pets/nodejs/nextjs/migrations/nextjs-to-vue-ssr/vue-ssr/**)",
-      "Bash(python3 -c \"import sys,json; d=json.load(sys.stdin); print(d.get('message','OK') if isinstance(d,dict) else 'HTML')\" *)"
+      "Bash(python3 -c \"import sys,json; d=json.load(sys.stdin); print(d.get('message','OK') if isinstance(d,dict) else 'HTML')\" *)",
+      "Bash(npx openspec archive dashboard-user-role-and-tariff --yes *)",
+      "Bash(npx eslint src/auth/mock-auth-context.tsx src/app/pricing/page.tsx src/app/payment/page.tsx src/app/dashboard/page.tsx src/data/pricingPlans.ts *)"
     ]
   },
   "$version": 4
