@@ -190,8 +190,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
         {children}
       </Box>
 
-      {/* Подвал — контакты слева, соцсети справа.
-          Footer — contacts on the left, social media on the right. */}
+      {/* Подвал — контакты по центру, соцсети справа.
+          Footer — contacts centered, social media on the right. */}
       <Box
         component="footer"
         sx={{
@@ -199,8 +199,8 @@ export default function AppLayout({ children }: { children: ReactNode }) {
           padding: "24px 0",
         }}
       >
-        <Container maxWidth="xl">
-          <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+        <Container maxWidth="lg">
+          <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", gap: 3 }}>
             <Link href="/contacts" style={{ color: "inherit", textDecoration: "none" }}>
               Контакты
             </Link>
