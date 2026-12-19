@@ -1,23 +1,47 @@
 "use client";
 
-import { Box, CircularProgress, Container, Typography } from "@mui/material";
+import { Box, CircularProgress, Container, Suspense, Typography } from "@mui/material";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useMockAuth } from "../../auth/mock-auth-context";
 import { isPlanValid } from "../../data/pricingPlans";
 
+// Чтение параметра plan из URL — обёрнуто в Suspense.
+// Reading plan parameter from URL — wrapped in Suspense.
+function PaymentSearchParams({ children }: { children: (planId: string | null) => React.ReactNode }) {
+  const searchParams = useSearchParams();
+  const plan = searchParams.get("plan");
+  const planId = (plan && isPlanValid(plan)) ? plan : null;
+  return <>{children(planId)}</>;
+}
+
 // Страница демонстрационной оплаты защищает поток и перенаправляет после таймера.
 // The demo payment page protects the flow and redirects after a timer.
 export default function PaymentPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const { user, ready, selectedPlanId, setCompletedPlanId } = useMockAuth();
+
+  return (
+    <Suspense fallback={null}>
+      <PaymentSearchParams>
+        {(urlPlanId) => (
+          <PaymentPageInner urlPlanId={urlPlanId} />
+        )}
+      </PaymentSearchParams>
+    </Suspense>
+  );
+}
+
+// Внутренняя логика страницы оплаты.
+// Inner payment page logic.
+function PaymentPageInner({ urlPlanId }: { urlPlanId: string | null }) {
+  const router = useRouter();
   const { user, ready, selectedPlanId, setCompletedPlanId } = useMockAuth();
 
   // Определяем выбранный тариф: из URL или из контекста.
   // Determine selected plan: from URL or from context.
   const planId = (() => {
-    const plan = searchParams.get("plan");
-    if (plan && isPlanValid(plan)) return plan;
+    if (urlPlanId && isPlanValid(urlPlanId)) return urlPlanId;
     if (selectedPlanId && isPlanValid(selectedPlanId)) return selectedPlanId;
     return null;
   })();
