@@ -19,12 +19,20 @@ import {
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { useMockAuth } from "../../auth/mock-auth-context";
-import { getUserTariff } from "../../mocks/account-store";
+import { getPlanById } from "../../data/pricingPlans";
 import DashboardChatButton from "../../components/DashboardChatButton";
+
+// Получить отображаемое название тарифа.
+// Get the display name for a tariff.
+function getPlanDisplay(planId: string | null): string {
+  if (!planId) return "Демо-тариф";
+  const plan = getPlanById(planId);
+  return plan ? plan.name : "Демо-тариф";
+}
 
 export default function DashboardPage() {
   const router = useRouter();
-  const { user, ready } = useMockAuth();
+  const { user, ready, completedPlanId } = useMockAuth();
 
   // Перенаправляет незалогиненного пользователя со защищённого личного кабинета.
   // Redirects a signed-out user away from the protected dashboard.
@@ -36,6 +44,11 @@ export default function DashboardPage() {
 
   if (!ready || !user) return null;
   const currentUser = user;
+
+  // Определяем, какой тариф показывать.
+  // Determine which tariff to display.
+  const displayTariff = getPlanDisplay(completedPlanId);
+
   return (
     <Container maxWidth="md">
       <Box sx={{ mt: 4, mb: 4 }}>
@@ -107,7 +120,7 @@ export default function DashboardPage() {
                   </TableRow>
                   <TableRow>
                     <TableCell>Тариф</TableCell>
-                    <TableCell>{getUserTariff(currentUser.id) || "—"}</TableCell>
+                    <TableCell>{displayTariff}</TableCell>
                   </TableRow>
                 </TableBody>
               </Table>

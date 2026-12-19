@@ -8,7 +8,6 @@ import {
   useContext,
   useEffect,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -16,12 +15,19 @@ import type { UserResponse } from "../types/api";
 import { getAllMockAccounts } from "../mocks/account-store";
 
 export const MOCK_SESSION_KEY = "mock-auth-user";
+export const MOCK_TARIFF_KEY_PREFIX = "mock-auth-tariff";
 
 interface MockAuthContextValue {
   user: UserResponse | null;
   login: (user: UserResponse) => void;
   logout: () => void;
   ready: boolean;
+  // Выбранный на странице тарифа ID (незавершённый выбор).
+  selectedPlanId: string | null;
+  setSelectedPlanId: (id: string | null) => void;
+  // Завершённый тариф (подтверждён после mock-оплаты).
+  completedPlanId: string | null;
+  setCompletedPlanId: (id: string | null) => void;
 }
 
 const MockAuthContext = createContext<MockAuthContextValue | null>(null);
@@ -38,6 +44,27 @@ function findMockUser(value: unknown): UserResponse | null {
   );
 }
 
+// Ключ localStorage для хранения завершённого тарифа пользователя.
+// localStorage key for storing a user's completed tariff.
+function getTariffKey(userId: number): string {
+  return `${MOCK_TARIFF_KEY_PREFIX}-${userId}`;
+}
+
+// Чтение тарифа из localStorage.
+// Read tariff from localStorage.
+function readTariff(userId: number): { selected: string | null; completed: string | null } {
+  if (typeof window === "undefined") return { selected: null, completed: null };
+  const key = getTariffKey(userId);
+  const raw = window.localStorage.getItem(key);
+  if (!raw) return { selected: null, completed: null };
+  try {
+    const parsed = JSON.parse(raw);
+    return { selected: parsed.selected ?? null, completed: parsed.completed ?? null };
+  } catch {
+    return { selected: null, completed: null };
+  }
+}
+
 // Провайдер mock-сессии восстанавливает и сохраняет пользователя.
 // The mock session provider restores and persists the current user.
 export function MockAuthProvider({ children }: { children: ReactNode }) {
@@ -47,27 +74,24 @@ export function MockAuthProvider({ children }: { children: ReactNode }) {
 
   // Восстанавливает сессию из localStorage после гидратации.
   // Restores session from localStorage after hydration.
-  const restoredRef = useRef(false);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
-    if (restoredRef.current) return;
-    restoredRef.current = true;
     try {
       const saved = window.localStorage.getItem(MOCK_SESSION_KEY);
       if (saved) {
         const parsed: unknown = JSON.parse(saved);
         const restoredUser = findMockUser(parsed);
         if (restoredUser) {
+          // eslint-disable-next-line react-hooks/set-state-in-effect
           setUser(restoredUser);
-          return;
         }
       }
     } catch {
       window.localStorage.removeItem(MOCK_SESSION_KEY);
     }
     window.localStorage.removeItem(MOCK_SESSION_KEY);
+    setReady(true);
   }, []);
-
-  const ready = restoredRef.current;
 
   // Сохраняет выбранного мокового пользователя в localStorage и обновляет сессию.
   // Persists the selected mock user and updates the session.
@@ -82,12 +106,68 @@ export function MockAuthProvider({ children }: { children: ReactNode }) {
   // Clears the saved mock session and resets the current user.
   const logout = useCallback(() => {
     window.localStorage.removeItem(MOCK_SESSION_KEY);
+    // Очищаем тарифные данные текущего пользователя.
+    // Clear tariff data for the current user.
+    if (user) {
+      window.localStorage.removeItem(getTariffKey(user.id));
+    }
     setUser(null);
-  }, []);
+  }, [user]);
+
+  // Устанавливает выбранный тариф (незавершённый выбор на странице pricing).
+  // Sets the selected plan (uncompleted selection on pricing page).
+  const setSelectedPlanId = useCallback((id: string | null) => {
+    if (!user) return;
+    if (id) {
+      window.localStorage.setItem(getTariffKey(user.id), JSON.stringify({ selected: id, completed: null }));
+    } else {
+      window.localStorage.removeItem(getTariffKey(user.id));
+    }
+  }, [user]);
+
+  // Устанавливает завершённый тариф (подтверждён после mock-оплаты).
+  // Sets the completed plan (confirmed after mock payment).
+  const setCompletedPlanId = useCallback((id: string | null) => {
+    if (!user) return;
+    const key = getTariffKey(user.id);
+    const raw = window.localStorage.getItem(key);
+    let selected: string | null = null;
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        selected = parsed.selected ?? null;
+      } catch {
+        // ignore
+      }
+    }
+    if (id) {
+      window.localStorage.setItem(key, JSON.stringify({ selected: id, completed: id }));
+    } else {
+      window.localStorage.setItem(key, JSON.stringify({ selected, completed: null }));
+    }
+  }, [user]);
+
+  // Считываем тариф сразу при рендере, без useEffect.
+  // Read tariff synchronously at render, without useEffect.
+  const tariffData = user ? readTariff(user.id) : { selected: null, completed: null };
+
+  // Для selectedPlanId и completedPlanId используем useMemo — значение берётся напрямую.
+  // For selectedPlanId and completedPlanId, use useMemo — values read directly.
+  const selectedPlanId = tariffData.selected;
+  const completedPlanId = tariffData.completed;
 
   const value = useMemo(
-    () => ({ user, login, logout, ready }),
-    [user, login, logout, ready]
+    () => ({
+      user,
+      login,
+      logout,
+      ready,
+      selectedPlanId,
+      setSelectedPlanId,
+      completedPlanId,
+      setCompletedPlanId,
+    }),
+    [user, login, logout, ready, selectedPlanId, setSelectedPlanId, completedPlanId, setCompletedPlanId]
   );
 
   return (

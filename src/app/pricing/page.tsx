@@ -13,43 +13,20 @@ import {
   Typography,
 } from "@mui/material";
 import Link from "next/link";
-import { useState } from "react";
 import { useMockAuth } from "../../auth/mock-auth-context";
-
-// Демонстрационные тарифные планы с возможностями и идентификаторами выбора.
-// Demo pricing plans with features and selection identifiers.
-const plans = [
-  {
-    id: "starter",
-    name: "Стартовый",
-    features: [
-      "Базовый набор возможностей (демо)",
-      "Одно демонстрационное преимущество",
-    ],
-  },
-  {
-    id: "standard",
-    name: "Стандартный",
-    features: [
-      "Расширенный набор возможностей (демо)",
-      "Два демонстрационных преимущества",
-    ],
-  },
-  {
-    id: "premium",
-    name: "Премиум",
-    features: [
-      "Полный набор возможностей (демо)",
-      "Три демонстрационных преимущества",
-    ],
-  },
-];
+import { pricingPlans } from "../../data/pricingPlans";
 
 // Страница каталога тарифов с выбором плана для авторизованного пользователя.
 // Pricing catalog page with plan selection for an authenticated user.
 export default function PricingPage() {
-  const { user } = useMockAuth();
-  const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
+  const { user, selectedPlanId, setSelectedPlanId } = useMockAuth();
+  // Синхронизируем с контекстом через useMemo.
+  // Sync with context via useMemo.
+  const selectedPlan = selectedPlanId;
+
+  const handleSelect = (id: string) => {
+    setSelectedPlanId(id);
+  };
 
   return (
     <Container maxWidth="lg">
@@ -61,7 +38,7 @@ export default function PricingPage() {
           Демонстрационные данные — цены и состав тарифов будут уточнены.
         </Typography>
         <Grid container spacing={3}>
-          {plans.map((plan) => {
+          {pricingPlans.map((plan) => {
             const isSelected = selectedPlan === plan.id;
 
             return (
@@ -93,7 +70,7 @@ export default function PricingPage() {
                         fullWidth
                         variant={isSelected ? "contained" : "outlined"}
                         aria-pressed={isSelected}
-                        onClick={() => setSelectedPlan(plan.id)}
+                        onClick={() => handleSelect(plan.id)}
                       >
                         {isSelected ? "Выбрано" : "Выбрать"}
                       </Button>
@@ -107,7 +84,7 @@ export default function PricingPage() {
         <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 3 }}>
           {user ? (
             selectedPlan && (
-              <Button component={Link} href="/payment" variant="contained">
+              <Button component={Link} href={`/payment?plan=${selectedPlan}`} variant="contained">
                 Оплатить
               </Button>
             )
