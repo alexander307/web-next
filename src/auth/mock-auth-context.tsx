@@ -93,6 +93,28 @@ export function MockAuthProvider({ children }: { children: ReactNode }) {
     setReady(true);
   }, []);
 
+  // Считываем тариф из localStorage и инициализируем state.
+  // Read tariff from localStorage and initialize state.
+  const initialTariff = user ? readTariff(user.id) : { selected: null, completed: null };
+  const [selectedPlanId, setSelectedPlanIdState] = useState<string | null>(initialTariff.selected);
+  const [completedPlanId, setCompletedPlanIdState] = useState<string | null>(initialTariff.completed);
+
+  // Обновляем state при смене пользователя.
+  // Update state when user changes.
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (!user) {
+      setSelectedPlanIdState(null);
+      setCompletedPlanIdState(null);
+    } else {
+      const data = readTariff(user.id);
+      setSelectedPlanIdState(data.selected);
+      setCompletedPlanIdState(data.completed);
+    }
+    /* eslint-enable react-hooks/set-state-in-effect */
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id]);
+
   // Сохраняет выбранного мокового пользователя в localStorage и обновляет сессию.
   // Persists the selected mock user and updates the session.
   const login = useCallback((nextUser: UserResponse) => {
@@ -118,6 +140,9 @@ export function MockAuthProvider({ children }: { children: ReactNode }) {
   // Sets the selected plan (uncompleted selection on pricing page).
   const setSelectedPlanId = useCallback((id: string | null) => {
     if (!user) return;
+    // Обновляем state немедленно.
+    // Update state immediately.
+    setSelectedPlanIdState(id);
     if (id) {
       window.localStorage.setItem(getTariffKey(user.id), JSON.stringify({ selected: id, completed: null }));
     } else {
@@ -140,21 +165,15 @@ export function MockAuthProvider({ children }: { children: ReactNode }) {
         // ignore
       }
     }
+    // Обновляем state немедленно.
+    // Update state immediately.
+    setCompletedPlanIdState(id);
     if (id) {
       window.localStorage.setItem(key, JSON.stringify({ selected: id, completed: id }));
     } else {
       window.localStorage.setItem(key, JSON.stringify({ selected, completed: null }));
     }
   }, [user]);
-
-  // Считываем тариф сразу при рендере, без useEffect.
-  // Read tariff synchronously at render, without useEffect.
-  const tariffData = user ? readTariff(user.id) : { selected: null, completed: null };
-
-  // Для selectedPlanId и completedPlanId используем useMemo — значение берётся напрямую.
-  // For selectedPlanId and completedPlanId, use useMemo — values read directly.
-  const selectedPlanId = tariffData.selected;
-  const completedPlanId = tariffData.completed;
 
   const value = useMemo(
     () => ({
