@@ -17,6 +17,7 @@ import {
   Paper,
   Link,
   Chip,
+  Tooltip,
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { useRouter } from "next/navigation";
@@ -104,25 +105,27 @@ export default function Home() {
                 </TableHead>
                 <TableBody>
                   {mockUsers.map((user) => (
-                    <TableRow
+                    <Tooltip
                       key={user.id}
-                      onClick={() => handleUserClick(user)}
-                      sx={{
-                        cursor: user.is_active ? "pointer" : "default",
-                        opacity: user.is_active ? 1 : 0.5,
-                        "&:hover": user.is_active
-                          ? { backgroundColor: "action.hover" }
-                          : undefined,
-                      }}
+                      title={`Авторизоваться под пользователем ${user.first_name} ${user.last_name}`}
                     >
-                      <TableCell>{user.id}</TableCell>
-                      <TableCell>{user.login}</TableCell>
-                      <TableCell>{user.email}</TableCell>
-                      <TableCell>{user.phone}</TableCell>
-                      <TableCell>{mockTariffs[user.id] || "—"}</TableCell>
-                      <TableCell>{user.role || "user"}</TableCell>
-                      <TableCell>password123</TableCell>
-                    </TableRow>
+                      <TableRow
+                        onClick={() => handleUserClick(user)}
+                        sx={{
+                          cursor: "pointer",
+                          opacity: user.is_active ? 1 : 0.5,
+                          "&:hover": { backgroundColor: "action.hover" },
+                        }}
+                      >
+                        <TableCell>{user.id}</TableCell>
+                        <TableCell>{user.login}</TableCell>
+                        <TableCell>{user.email}</TableCell>
+                        <TableCell>{user.phone}</TableCell>
+                        <TableCell>{mockTariffs[user.id] || "—"}</TableCell>
+                        <TableCell>{user.role || "user"}</TableCell>
+                        <TableCell>password123</TableCell>
+                      </TableRow>
+                    </Tooltip>
                   ))}
                 </TableBody>
               </Table>
