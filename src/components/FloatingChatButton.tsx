@@ -41,9 +41,9 @@ export default function FloatingChatButton() {
         aria-label="Чат с поддержкой"
         sx={{
           position: "fixed",
-          bottom: 24,
+          bottom: 80,
           right: 24,
-          zIndex: 1200,
+          zIndex: 1000,
           animation: `${slideInUp} 0.3s ease-out`,
         }}
       >

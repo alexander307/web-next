@@ -142,10 +142,24 @@ export const sendChatMessageHandler = http.post("/api/chat/messages", async ({ r
   if (!body || typeof body !== "object") {
     return new HttpResponse(null, { status: 400 });
   }
-  const { text } = body as Record<string, unknown>;
+  const { text, sender } = body as Record<string, unknown>;
   if (typeof text !== "string" || !text.trim()) {
     return HttpResponse.json({ error: "invalid_message" }, { status: 400 });
   }
+
+  // Если отправляет администратор — создаём только сообщение поддержки.
+  // If sent by admin — create only the support message.
+  if (sender === "admin") {
+    const adminMessage = {
+      id: mockChatMessages.length + 1,
+      text: text.trim(),
+      sender: "admin" as const,
+      timestamp: new Date().toISOString(),
+      isRead: false,
+    };
+    return HttpResponse.json([adminMessage], { status: 201 });
+  }
+
   // Создаёт сообщение пользователя.
   // Creates user message.
   const userMessage = {

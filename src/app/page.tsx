@@ -21,7 +21,7 @@ import {
 import Grid from "@mui/material/Grid";
 import { useRouter } from "next/navigation";
 import { useMockAuth } from "../auth/mock-auth-context";
-import { mockUsers } from "../mocks/users";
+import { mockUsers, mockTariffs } from "../mocks/users";
 
 // Список технологий, используемых в проекте.
 // List of technologies used in the project.
@@ -97,6 +97,8 @@ export default function Home() {
                     <TableCell>Логин</TableCell>
                     <TableCell>Email</TableCell>
                     <TableCell>Телефон</TableCell>
+                    <TableCell>Тариф</TableCell>
+                    <TableCell>Роль</TableCell>
                     <TableCell>Пароль</TableCell>
                   </TableRow>
                 </TableHead>
@@ -117,6 +119,8 @@ export default function Home() {
                       <TableCell>{user.login}</TableCell>
                       <TableCell>{user.email}</TableCell>
                       <TableCell>{user.phone}</TableCell>
+                      <TableCell>{mockTariffs[user.id] || "—"}</TableCell>
+                      <TableCell>{user.role || "user"}</TableCell>
                       <TableCell>password123</TableCell>
                     </TableRow>
                   ))}

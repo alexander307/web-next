@@ -32,12 +32,20 @@ export default function ChatPage() {
   // Получаем сессию и состояние чата.
   // Get session and chat state.
   const { user } = useMockAuth();
-  const { messages, adminStatus, markAsRead, sendMessage } = useChat();
+  const { messages, adminStatus, markAsRead, sendMessage, sendAdminResponse } = useChat();
   const router = useRouter();
 
   // Состояние ввода сообщения.
   // Message input state.
   const [inputValue, setInputValue] = useState("");
+
+  // Состояние ввода ответа от поддержки.
+  // Admin response input state.
+  const [adminInputValue, setAdminInputValue] = useState("");
+
+  // Определяем, что пользователь — администратор.
+  // Check if the current user is an administrator.
+  const isAdmin = user?.role === "admin";
 
   // Перенаправляем неавторизованных пользователей.
   // Redirect unauthenticated users.
@@ -69,6 +77,23 @@ export default function ChatPage() {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       void handleSend();
+    }
+  };
+
+  // Обработчик отправки ответа от поддержки.
+  // Admin response send handler.
+  const handleAdminSend = async () => {
+    if (!adminInputValue.trim()) return;
+    await sendAdminResponse(adminInputValue);
+    setAdminInputValue("");
+  };
+
+  // Обработчик нажатия Enter для ответа администратора.
+  // Admin response Enter key handler.
+  const handleAdminKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      void handleAdminSend();
     }
   };
 
@@ -184,6 +209,39 @@ export default function ChatPage() {
           />
         </CardContent>
       </Card>
+
+      {/* Поле ввода ответа от поддержки (только для администраторов).
+          Support response input field (admin only). */}
+      {isAdmin && (
+        <Card sx={{ mt: 2, borderColor: "success.main", borderWidth: 2 }}>
+          <CardContent>
+            <Typography variant="subtitle2" color="success.main" gutterBottom>
+              Ответ от поддержки
+            </Typography>
+            <TextField
+              fullWidth
+              placeholder="Введите ответ..."
+              value={adminInputValue}
+              onChange={(e) => setAdminInputValue(e.target.value)}
+              onKeyDown={handleAdminKeyDown}
+              variant="outlined"
+              multiline
+              maxRows={4}
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton onClick={handleAdminSend} disabled={!adminInputValue.trim()}>
+                        <Send />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                },
+              }}
+            />
+          </CardContent>
+        </Card>
+      )}
     </Container>
   );
 }

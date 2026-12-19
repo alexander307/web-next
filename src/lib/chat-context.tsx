@@ -30,6 +30,9 @@ interface ChatContextValue {
   // Отправляет новое сообщение.
   // Sends a new message.
   sendMessage: (text: string) => Promise<void>;
+  // Отправляет ответ от имени поддержки.
+  // Sends an admin response on behalf of support.
+  sendAdminResponse: (text: string) => Promise<void>;
   // Загружает сообщения и статус при инициализации.
   // Loads messages and status on initialization.
   loadMessages: () => Promise<void>;
@@ -94,6 +97,26 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  // Отправляет ответ от имени поддержки через MSW.
+  // Sends an admin response via MSW.
+  const sendAdminResponse = useCallback(async (text: string) => {
+    if (!text.trim()) return;
+    try {
+      const res = await fetch("/api/chat/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, sender: "admin" }),
+      });
+      if (res.ok) {
+        const newMsgs = (await res.json()) as ChatMessage[];
+        setMessages((prev) => [...prev, ...newMsgs]);
+      }
+    } catch {
+      // Игнорируем ошибки — MSW может быть недоступен.
+      // Ignore errors — MSW may be unavailable.
+    }
+  }, []);
+
   // Загружаем сообщения при монтировании.
   // Load messages on mount.
   const loadedRef = useRef(false);
@@ -109,8 +132,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const ready = loadedRef.current;
 
   const value = useMemo(
-    () => ({ messages, adminStatus, ready, markAsRead, sendMessage, loadMessages }),
-    [messages, adminStatus, ready, markAsRead, sendMessage, loadMessages]
+    () => ({ messages, adminStatus, ready, markAsRead, sendMessage, sendAdminResponse, loadMessages }),
+    [messages, adminStatus, ready, markAsRead, sendMessage, sendAdminResponse, loadMessages]
   );
 
   return (
