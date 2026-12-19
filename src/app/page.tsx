@@ -19,6 +19,8 @@ import {
   Chip,
 } from "@mui/material";
 import Grid from "@mui/material/Grid";
+import { useRouter } from "next/navigation";
+import { useMockAuth } from "../auth/mock-auth-context";
 import { mockUsers } from "../mocks/users";
 
 // Список технологий, используемых в проекте.
@@ -42,6 +44,15 @@ const technologies = [
 const backendProjects = ["PHP Laravel", "PHP Symphony", "NodeJS", "Python", "Java"];
 
 export default function Home() {
+  const router = useRouter();
+  const { login } = useMockAuth();
+
+  const handleUserClick = (user: (typeof mockUsers)[number]) => {
+    if (!user.is_active) return;
+    login(user);
+    router.push("/dashboard");
+  };
+
   return (
     <Container maxWidth="lg">
       <Box sx={{ mt: 4, mb: 4 }}>
@@ -91,7 +102,17 @@ export default function Home() {
                 </TableHead>
                 <TableBody>
                   {mockUsers.map((user) => (
-                    <TableRow key={user.id}>
+                    <TableRow
+                      key={user.id}
+                      onClick={() => handleUserClick(user)}
+                      sx={{
+                        cursor: user.is_active ? "pointer" : "default",
+                        opacity: user.is_active ? 1 : 0.5,
+                        "&:hover": user.is_active
+                          ? { backgroundColor: "action.hover" }
+                          : undefined,
+                      }}
+                    >
                       <TableCell>{user.id}</TableCell>
                       <TableCell>{user.login}</TableCell>
                       <TableCell>{user.email}</TableCell>
