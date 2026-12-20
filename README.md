@@ -105,3 +105,59 @@ npm run test:e2e      # браузерные E2E-тесты (Chromium, productio
 ```bash
 npx playwright install chromium
 ```
+
+## CI/CD
+
+Автоматический деплой на production-сервер при push в `main` или `master`.
+
+### Архитектура
+
+```
+GitHub (push) → GitHub Actions → GHCR (Docker image) → SSH → Server → Docker Compose → Caddy → Next.js
+```
+
+**Стек:**
+- **Frontend:** Next.js 16.5.0, React 19, MUI 9, TypeScript
+- **CI/CD:** GitHub Actions (`.github/workflows/deploy.yml`)
+- **Registry:** GHCR (`ghcr.io/alexander307/web-next`)
+- **Container:** Docker CE + Docker Compose
+- **Reverse-proxy:** Caddy 2 (авто-SSL от Let's Encrypt)
+- **Домен:** `parsik.space` (A-запись на 162.141.93.226)
+
+### Как работает
+
+1. Push в `main`/`master` запускает GitHub Actions
+2. Собирается Docker-образ из `Dockerfile` (multi-stage build, Node 20)
+3. Образ пушится в GHCR (`ghcr.io/alexander307/web-next:<sha>`)
+4. GitHub Actions подключается к серверу по SSH
+5. Docker Compose подтягивает новый образ и перезапускает контейнер
+6. Caddy выдаёт HTTPS через Let's Encrypt
+
+### Настройка
+
+**GitHub Secrets (Repository settings → Secrets and variables → Actions):**
+
+| Secret | Описание |
+|--------|----------|
+| `SERVER_HOST` | IP-адрес сервера (например, `162.141.93.226`) |
+| `SERVER_USER` | Пользователь для SSH-подключения |
+| `SERVER_SSH_KEY` | Приватный SSH-ключ ED25519 для доступа к серверу |
+| `GHCR_PAT` | Classic PAT с scopes `repo` + `write:packages` |
+
+**Сервер:**
+- Docker Compose конфиг: `/opt/web-next/docker-compose.yml`
+- Caddyfile: `/opt/web-next/Caddyfile`
+- Nginx отключён — Caddy занимает порты 80/443
+
+### Ручной деплой
+
+Если автоматический деплой не сработал:
+
+```bash
+# Собрать и запушить образ
+docker build -t ghcr.io/alexander307/web-next:latest .
+docker push ghcr.io/alexander307/web-next:latest
+
+# Деплой на сервер
+ssh gigacode@162.141.93.226 "cd /opt/web-next && docker compose pull && docker compose up -d"
+```
