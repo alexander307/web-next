@@ -23,11 +23,12 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push Docker image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+        run: |
+          docker buildx create --use --name builder
+          docker buildx build --push \
+            --tag ghcr.io/${{ github.repository }}:${{ github.sha }} \
+            --tag ghcr.io/${{ github.repository }}:latest \
+            .
 
       - name: Deploy to server
         uses: appleboy/ssh-action@v1
