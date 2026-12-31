@@ -1,0 +1,8 @@
+import { NextResponse } from "next/server";
+import type { ChatMessage } from "../../../types/api";
+
+// Заглушка API — в Docker-образе запросы перехватываются MSW.
+// Stub API — in Docker image requests are intercepted by MSW.
+export async function GET(): Promise<NextResponse<ChatMessage[]>> {
+  return NextResponse.json([], { status: 200 });
+}
