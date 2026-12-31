@@ -43,6 +43,7 @@ next-env.d.ts
 
 # IDE
 .idea/
+.gigaide/
 
 # AI agent plans
 .gigacode/plans/
