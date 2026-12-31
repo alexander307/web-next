@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import type { ChatAdminStatus } from "../../../types/api";
+import type { ChatAdminStatus } from "../../../../types/api";
 
 // Заглушка API — в Docker-образе запросы перехватываются MSW.
 // Stub API — in Docker image requests are intercepted by MSW.
