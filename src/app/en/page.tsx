@@ -196,6 +196,33 @@ export default function Home() {
           </CardContent>
         </Card>
 
+        {/* Happy Puzzle project */}
+        <Card sx={{ mb: 4 }}>
+          <CardContent>
+            <Typography variant="h6" gutterBottom>
+              Happy Puzzle
+            </Typography>
+            <Link
+              href="https://happypuzzle.parsik.space"
+              target="_blank"
+              rel="noopener noreferrer"
+              underline="hover"
+              sx={{ display: "block", mb: 1 }}
+            >
+              https://happypuzzle.parsik.space
+            </Link>
+            <Typography variant="body2" sx={{ mb: 1 }}>
+              Test yourself! in amazing puzzle's journey. Create your puzzle. Just for you.
+              Your adventure begins now!
+            </Typography>
+            <Box sx={{ display: "flex", gap: 1, flexWrap: "wrap" }}>
+              {["Vite", "TypeScript", "React", "Phaser", "Zustand", "Vitest", "Playwright"].map((tech) => (
+                <Chip key={tech} label={tech} size="small" variant="outlined" />
+              ))}
+            </Box>
+          </CardContent>
+        </Card>
+
         {/* Backend development section */}
         <Card>
           <CardContent>
