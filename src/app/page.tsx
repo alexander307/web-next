@@ -68,6 +68,9 @@ export default function Home() {
               Портфолио и резюме разработчика.
             </Typography>
             <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+              <Link href="/" underline="always">
+                Главная
+              </Link>
               <Link
                 href="https://hh.ru/resume/3bf9acbfff0216f6e30039ed1f74746255364a?hhtmFrom=main"
                 target="_blank"
