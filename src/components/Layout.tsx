@@ -17,7 +17,6 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  MenuBookOutlined,
   PersonOutlineOutlined,
   Telegram,
 } from "@mui/icons-material";
@@ -64,9 +63,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                   textDecoration: "none",
                 }}
               >
-                <MenuBookOutlined sx={{ fontSize: 28, color: "#1976d2" }} />
-                <Typography variant="h6" sx={{ fontWeight: 600, color: "text.primary" }}>
-                  Next.js App
+                <span style={{ fontSize: 28 }}>🐕</span>
+                <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary" }}>
+                  Parsik.space
                 </Typography>
               </Link>
             </Toolbar>
@@ -132,9 +131,9 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 textDecoration: "none",
               }}
             >
-              <MenuBookOutlined sx={{ fontSize: 28, color: "#1976d2" }} />
-              <Typography variant="h6" sx={{ fontWeight: 600, color: "text.primary" }}>
-                Next.js App
+              <span style={{ fontSize: 28 }}>🐕</span>
+              <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary" }}>
+                Parsik.space
               </Typography>
             </Link>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
