@@ -63,10 +63,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                   textDecoration: "none",
                 }}
               >
-                <span style={{ fontSize: 28 }}>🐕</span>
                 <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary" }}>
-                  Parsik.space
+                  ParsiK
                 </Typography>
+                <span style={{ fontSize: 28 }}>🐕</span>
               </Link>
             </Toolbar>
           </Container>
@@ -131,10 +131,10 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 textDecoration: "none",
               }}
             >
-              <span style={{ fontSize: 28 }}>🐕</span>
               <Typography variant="h6" sx={{ fontWeight: 700, color: "text.primary" }}>
-                Parsik.space
+                ParsiK
               </Typography>
+              <span style={{ fontSize: 28 }}>🐕</span>
             </Link>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
               <MuiLink
